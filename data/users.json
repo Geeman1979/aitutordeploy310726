@@ -1,0 +1,102 @@
+{
+  "admin@sandtonacademy.co.za": {
+    "id": "a1",
+    "email": "admin@sandtonacademy.co.za",
+    "name": "Mr. David Sithole",
+    "password": "Admin123!",
+    "role": "ADMIN",
+    "schoolId": "s1",
+    "schoolName": "Sandton Academy",
+    "language": "en"
+  },
+  "n.dlamini@sandtonacademy.co.za": {
+    "id": "t1",
+    "email": "n.dlamini@sandtonacademy.co.za",
+    "name": "Ms. Nomsa Dlamini",
+    "password": "Teacher123!",
+    "role": "TEACHER",
+    "schoolId": "s1",
+    "schoolName": "Sandton Academy",
+    "language": "en"
+  },
+  "thabo@student.co.za": {
+    "id": "s1",
+    "email": "thabo@student.co.za",
+    "name": "Thabo Nkosi",
+    "password": "Student123!",
+    "role": "STUDENT",
+    "schoolId": "s1",
+    "schoolName": "Sandton Academy",
+    "grade": "G10",
+    "pin": "482910",
+    "language": "en"
+  },
+  "maryke.daughter@aitutor.co.za": {
+    "id": "sc1",
+    "email": "maryke.daughter@aitutor.co.za",
+    "name": "Maryke se dogter",
+    "password": "Demo2025!",
+    "role": "STUDENT",
+    "schoolId": "s1",
+    "schoolName": "Sandton Academy",
+    "grade": "G10",
+    "pin": "629104",
+    "language": "en"
+  },
+  "maryke@aitutor.co.za": {
+    "id": "pc1",
+    "email": "maryke@aitutor.co.za",
+    "name": "Maryke",
+    "password": "Demo2025!",
+    "role": "PARENT",
+    "linkedStudentId": "sc1",
+    "language": "en"
+  },
+  "priya@patel.co.za": {
+    "id": "p1",
+    "email": "priya@patel.co.za",
+    "name": "Mrs. Priya Patel",
+    "password": "Parent123!",
+    "role": "PARENT",
+    "language": "en"
+  },
+  "newparent@test.co.za": {
+    "id": "p99",
+    "email": "newparent@test.co.za",
+    "name": "Test Parent",
+    "password": "Parent123!",
+    "role": "PARENT",
+    "language": "en"
+  },
+  "maryke@testing.com": {
+    "id": "nt1",
+    "email": "maryke@testing.com",
+    "name": "Maryke",
+    "password": "Demo2026!",
+    "role": "PARENT",
+    "linkedStudentId": "ns1",
+    "language": "en"
+  },
+  "klara@testing.com": {
+    "id": "ns1",
+    "email": "klara@testing.com",
+    "name": "Klara",
+    "password": "Demo2026!",
+    "role": "STUDENT",
+    "schoolId": "s1",
+    "schoolName": "Sandton Academy",
+    "grade": "G10",
+    "pin": "847362",
+    "language": "en"
+  },
+  "admin@testing.com": {
+    "id": "na1",
+    "email": "admin@testing.com",
+    "name": "Admin",
+    "password": "Demo2026!",
+    "role": "ADMIN",
+    "schoolId": "s1",
+    "schoolName": "Sandton Academy",
+    "language": "en"
+  }
+}

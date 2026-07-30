@@ -1,0 +1,185 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model School {
+  id             String   @id @default(cuid())
+  name           String   @unique
+  curriculumType String   @default("CAPS")
+  createdAt      DateTime @default(now())
+  users          User[]
+  classes        Class[]
+}
+
+model User {
+  id              String   @id @default(cuid())
+  email           String   @unique
+  password        String
+  name            String
+  role            String
+  schoolId        String?
+  school          School?  @relation(fields: [schoolId], references: [id])
+  createdAt       DateTime @default(now())
+  grade           String?
+  pin             String?  @unique
+  linkedStudentId String?
+  parentEmail     String?
+  language        String   @default("en")
+  hobbies         String?  @default("")
+  learningStyle   String?  @default("")
+  teacherClasses  ClassTeacher[]
+  testResults     TestResult[]
+  readingSpeed    ReadingSpeedResult[]
+  studentClasses  ClassStudent[]
+  sessions        Session[]
+  notes           Note[]
+  timetable       TimetableEntry[]
+  stats           LearnerStats[]
+  lessonPlans     LessonPlan[]
+}
+
+model Class {
+  id        String         @id @default(cuid())
+  name      String
+  grade     String
+  schoolId  String
+  school    School         @relation(fields: [schoolId], references: [id])
+  createdAt DateTime       @default(now())
+  teachers  ClassTeacher[]
+  students  ClassStudent[]
+  subjects  ClassSubject[]
+}
+
+model ClassTeacher {
+  id        String @id @default(cuid())
+  classId   String
+  teacherId String
+  subject   String
+  class     Class  @relation(fields: [classId], references: [id])
+  teacher   User   @relation(fields: [teacherId], references: [id])
+  @@unique([classId, teacherId, subject])
+}
+
+model ClassStudent {
+  id        String @id @default(cuid())
+  classId   String
+  studentId String
+  class     Class  @relation(fields: [classId], references: [id])
+  student   User   @relation(fields: [studentId], references: [id])
+  @@unique([classId, studentId])
+}
+
+model ClassSubject {
+  id      String @id @default(cuid())
+  classId String
+  subject String
+  class   Class  @relation(fields: [classId], references: [id])
+  @@unique([classId, subject])
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  studentId String
+  student   User     @relation(fields: [studentId], references: [id])
+  subject   String
+  topic     String
+  grade     String
+  startedAt DateTime @default(now())
+  endedAt   DateTime?
+  messages  Message[]
+  analysis  SessionAnalysis?
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  sessionId String
+  session   Session  @relation(fields: [sessionId], references: [id])
+  role      String
+  content   String
+  createdAt DateTime @default(now())
+}
+
+model SessionAnalysis {
+  id                  String   @id @default(cuid())
+  sessionId           String   @unique
+  session             Session  @relation(fields: [sessionId], references: [id])
+  sentimentLabel      String
+  sentimentScore      Int
+  knowledgeGainScore  Int
+  painPoints          String
+  breakthroughMoments String
+  teacherNote         String
+  parentNote          String
+  createdAt           DateTime @default(now())
+}
+
+model LearnerStats {
+  id            String   @id @default(cuid())
+  studentId     String
+  student       User     @relation(fields: [studentId], references: [id])
+  subject       String
+  topicId       String
+  topicTitle    String
+  sessionsCount Int      @default(0)
+  masteryScore  Int      @default(0)
+  lastActive    DateTime @default(now())
+  @@unique([studentId, subject, topicId])
+}
+
+model Note {
+  id         String   @id @default(cuid())
+  studentId  String
+  student    User     @relation(fields: [studentId], references: [id])
+  title      String
+  fileUrl    String
+  subject    String
+  uploadedAt DateTime @default(now())
+}
+
+model TimetableEntry {
+  id        String   @id @default(cuid())
+  studentId String
+  student   User     @relation(fields: [studentId], references: [id])
+  day       String
+  startTime String
+  subject   String
+  topic     String
+  createdAt DateTime @default(now())
+}
+
+model LessonPlan {
+  id        String   @id @default(cuid())
+  teacherId String
+  teacher   User     @relation(fields: [teacherId], references: [id])
+  title     String
+  grade     String
+  subject   String
+  content   String
+  createdAt DateTime @default(now())
+}
+
+model TestResult {
+  id        String   @id @default(cuid())
+  studentId String
+  student   User     @relation(fields: [studentId], references: [id])
+  subject   String
+  topic     String
+  grade     String
+  score     Int
+  total     Int
+  createdAt DateTime @default(now())
+}
+
+model ReadingSpeedResult {
+  id        String   @id @default(cuid())
+  studentId String
+  student   User     @relation(fields: [studentId], references: [id])
+  wpm       Int
+  grade     String
+  createdAt DateTime @default(now())
+}
